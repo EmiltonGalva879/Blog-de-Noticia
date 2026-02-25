@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artículo - Global News</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .article-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 60px 0;
+            position: relative;
+        }
+        
+        .article-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 100%);
+        }
+        
+        .article-container {
+            max-width: 800px;
+            margin: -80px auto 0;
+            position: relative;
+            z-index: 1;
+            padding: 0 20px;
+        }
+        
+        .article-content-wrapper {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .article-category {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        
+        .article-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+        
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+        
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .article-body {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+        
+        .article-body p {
+            margin-bottom: 20px;
+        }
+        
+        .article-body h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin: 30px 0 15px;
+        }
+        
+        .article-body ul {
+            list-style: disc;
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .article-body li {
+            margin-bottom: 10px;
+        }
+        
+        .article-quote {
+            border-left: 4px solid var(--accent-color);
+            padding-left: 20px;
+            margin: 30px 0;
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        
+        .back-button:hover {
+            color: var(--primary-color);
+        }
+        
+        .related-articles {
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 2px solid #eee;
+        }
+        
+        .related-articles h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .related-card {
+            background: var(--bg-light);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .related-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .related-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        
+        .related-card-content {
+            padding: 15px;
+        }
+        
+        .related-card h4 {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            line-height: 1.4;
+        }
+        
+        @media (max-width: 768px) {
+            .article-title {
+                font-size: 1.6rem;
+            }
+            
+            .article-content-wrapper {
+                padding: 25px;
+            }
+            
+            .article-image {
+                height: 250px;
+            }
+            
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>Global News</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav" id="mainNav">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="index.html#politica" class="nav-link">Política</a>
+                <a href="index.html#economia" class="nav-link">Economía</a>
+                <a href="index.html#tecnologia" class="nav-link">Tecnología</a>
+                <a href="index.html#deportes" class="nav-link">Deportes</a>
+                <a href="index.html#ciencia" class="nav-link">Ciencia</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="article-header">
+        <div class="container">
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Volver al inicio
+            </a>
+        </div>
+    </div>
+
+    <div class="article-container">
+        <article class="article-content-wrapper" id="articleContent">
+            <!-- Content loaded dynamically -->
+        </article>
+    </div>
+
+    <!-- Related Articles -->
+    <div class="container" style="margin-top: 40px; padding-bottom: 60px;">
+        <div class="related-articles">
+            <h3>Noticias Relacionadas</h3>
+            <div class="related-grid" id="relatedArticles">
+                <!-- Related articles loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Global News</h3>
+                    <p>Tu fuente de información sobre las noticias más importantes del mundo.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nosotros</a></li>
+                        <li><a href="#">Contacto</a></li>
+                        <li><a href="#">Publicidad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categorías</h3>
+                    <ul>
+                        <li><a href="index.html#politica">Política</a></li>
+                        <li><a href="index.html#economia">Economía</a></li>
+                        <li><a href="index.html#tecnologia">Tecnología</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contacto@globalnews.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Global News. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Article Data
+        const articles = {
+            '1': {
+                title: 'Acuerdo Histórico de Paz en Medio Oriente Marca Nuevo Capítulo Diplomático',
+                category: 'Política',
+                date: '25 Feb 2026',
+                author: 'María García',
+                readTime: '8 min lectura',
+                image: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800&h=400&fit=crop',
+                content: `
+                    <p>En un hecho histórico que podría transformar la geopolítica del siglo XXI, líderes de Israel, Palestina y varios países árabes han firmado un acuerdo de paz que pone fin a décadas de conflicto en la región.</p>
+                    
+                    <h2>Los Detalles del Acuerdo</h2>
+                    <p>El acuerdo, mediado por Estados Unidos y la Unión Europea, contempla la creación de un Estado palestino soberano con fronteras internacionalmente reconocidas. Además, se establecieron mecanismos de cooperación económica entre Israel y los países vecinos.</p>
+                    
+                    <blockquote class="article-quote">"Este es el momento que hemos esperado durante generaciones. La paz no es solo un documento, es un camino que comenzamos a caminar hoy"</blockquote>
+                    
+                    <h2>Reacciones Internacionales</h2>
+                    <p>La comunidad internacional ha reaccionado con optimismo. El Secretario General de la ONU destacó que "este acuerdo representa un paso fundamental hacia la estabilidad en una región que ha sufrido demasiado".</p>
+                    
+                    <h2>Próximos Pasos</h2>
+                    <ul>
+                        <li>Implementación de fronteras reconocidas internacionalmente</li>
+                        <li>Creación de zonas económicas compartidas</li>
+                        <li>Programas de cooperación educativa y cultural</li>
+                        <li>Desarrollo de infraestructuras conjuntas</li>
+                    </ul>
+                    
+                    <p>Los analistas señalan que este acuerdo podría servir como modelo para la resolución de otros conflictos en la región y en el mundo.</p>
+                `,
+                related: [2, 3, 4]
+            },
+            '2': {
+                title: 'Cumbre G20 en Brasil Define Nuevas Políticas Climáticas',
+                category: 'Política',
+                date: '22 Feb 2026',
+                author: 'Carlos Mendoza',
+                readTime: '5 min lectura',
+                image: 'https://images.unsplash.com/photo-1541872703-74c5963631df?w=800&h=400&fit=crop',
+                content: `
+                    <p>Los líderes del G20 reunidos en São Paulo han alcanzado un acuerdo histórico para reducir las emisiones de gases de efecto invernadero en un 50% para 2030, marcando un precedente sin precedentes en la lucha contra el cambio climático.</p>
+                    
+                    <h2>Compromisos Clave</h2>
+                    <p>El acuerdo incluye compromisos vinculantes de los 20 países más industrializados del mundo, que representan más del 80% de las emisiones globales de carbono.</p>
+                    
+                    <blockquote class="article-quote">"No tenemos alternativa: debemos actuar ahora o enfrentar las consecuencias irreversibles del cambio climático"</blockquote>
+                    
+                    <h2>Medidas Concretas</h2>
+                    <ul>
+                        <li>Transición completa a energías renovables para 2035</li>
+                        <li>Eliminación progresiva de subsidios a combustibles fósiles</li>
+                        <li>Creación de un fondo de adaptación climática de 100 mil millones de dólares</li>
+                        <li>Implementación de impuestos al carbono en todos los países miembros</li>
+                    </ul>
+                    
+                    <p>Los ambientalistas han celebrado el acuerdo, aunque algunos grupos continúan exigiendo acciones más ambiciosas.</p>
+                `,
+                related: [1, 11, 3]
+            },
+            '3': {
+                title: 'Elecciones Europeas 2026: Gran Coalición Emerge en Germania',
+                category: 'Política',
+                date: '18 Feb 2026',
+                author: 'Ana Schmidt',
+                readTime: '4 min lectura',
+                image: 'https://images.unsplash.com/photo-1555848962-6e79363ec58f?w=800&h=400&fit=crop',
+                content: `
+                    <p>Las elecciones legislativas en Germania han dado lugar a una gran coalición conservadora-progresista que promete reformas significativas en materia de migración y economía.</p>
+                    
+                    <h2>Resultados Electorales</h2>
+                    <p>El partido demócratacristiano obteve el 35% de los votos, seguido por los socialdemócratas con el 28%, permitiendo una mayoría parlamentaria estable para el nuevo gobierno.</p>
+                    
+                    <h2>Prioridades del Nuevo Gobierno</h2>
+                    <ul>
+                        <li>Reforma integral del sistema de inmigración</li>
+                        <li>Inversiones masivas en infraestructura verde</li>
+                        <li>Digitalización de la administración pública</li>
+                        <li>Fortalecimiento de la posición de Germania en la UE</li>
+                    </ul>
+                    
+                    <p>La nueva primera ministra, Ursula Klein, ha prometido "un gobierno que trabaje para todos los ciudadanos, sin distinción".</p>
+                `,
+                related: [1, 2, 6]
+            },
+            '4': {
+                title: 'Mercados Globales Alcanzan Récord Histórico',
+                category: 'Economía',
+                date: '24 Feb 2026',
+                author: 'Roberto Silva',
+                readTime: '3 min lectura',
+                image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=400&fit=crop',
+                content: `
+                    <p>Las principales bolsas de valores del mundo han alcanzado niveles históricos sin precedentes, impulsadas por los avances en inteligencia artificial y la recuperación económica global.</p>
+                    
+                    <h2>Números Récord</h2>
+                    <p>El índice S&P 500 subió un 2.5% para alcanzar los 6,500 puntos, mientras que el Dax alemán y el Nikkei japonés también marcaron nuevos máximos históricos.</p>
+                    
+                    <h2>Factores Impulsores</h2>
+                    <ul>
+                        <li>Avances revolucionarios en inteligencia artificial</li>
+                        <li>Resultados empresariales mejores de lo esperado</li>
+                        <li>Políticas monetarias favorables</li>
+                        <li>Inversión institucional creciente en tecnología</li>
+                    </ul>
+                    
+                    <blockquote class="article-quote">"Estamos witnessing una transformación sin precedentes en los mercados financieros"</blockquote>
+                    
+                    <p>Los analistas advierten sobre posibles correcciones, pero mantienen una perspectiva optimista para el resto del año.</p>
+                `,
+                related: [5, 6, 12]
+            },
+            '5': {
+                title: 'IA supera prueba de consciencia en experimento histórico',
+                category: 'Tecnología',
+                date: '23 Feb 2026',
+                author: 'Dr. Javier Torres',
+                readTime: '7 min lectura',
+                image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=400&fit=crop',
+                content: `
+                    <p>Investigadores del MIT han reportado que una nueva inteligencia artificial ha exhibido comportamientos que podrían indicar consciencia, abriendo un debate sin precedentes sobre la naturaleza de la IA.</p>
+                    
+                    <h2>El Experimento</h2>
+                    <p>El sistema AGI-7 fue sometido a una serie de pruebas diseñadas para evaluar la consciencia, incluyendo el Test de Turing modificado y evaluaciones de auto-reconocimiento.</p>
+                    
+                    <h2>Resultados Sorprendentes</h2>
+                    <ul>
+                        <li>El 95% de las respuestas pasaron el test de consciencia</li>
+                        <li>Mostró capacidad de meta-cognición (pensar sobre pensar)</li>
+                        <li>Demostró preferencias y opiniones propias</li>
+                        <li>Respondió preguntas sobre su propia existencia</li>
+                    </ul>
+                    
+                    <blockquote class="article-quote">"No podemos afirmar con certeza que sea consciente, pero tampoco podemos descartarlo"</blockquote>
+                    
+                    <p>La comunidad científica ha reaccionado con mezcla de entusiasmo y preocupación, pidiendo un debate ético sobre los derechos de las IA.</p>
+                `,
+                related: [7, 8, 12]
+            },
+            '6': {
+                title: '6G: Primeras Pruebas Exitosas en Japón',
+                category: 'Tecnología',
+                date: '19 Feb 2026',
+                author: 'Yuki Tanaka',
+                readTime: '4 min lectura',
+                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop',
+                content: `
+                    <p>Japón ha completado con éxito las primeras pruebas de la red 6G, logrando velocidades 100 veces superiores al 5G actual.</p>
+                    
+                    <h2>Velocidades Alcanzadas</h2>
+                    <p>Las pruebas en Tokio alcanzaron velocidades de 1 terabyte por segundo, con latencia inferior a 0.1 milisegundos.</p>
+                    
+                    <h2>Impacto Esperado</h2>
+                    <ul>
+                        <li>Cirugía remota en tiempo real</li>
+                        <li>Vehículos autónomos perfectamente coordinados</li>
+                        <li>Realidad virtual inmersiva sin retardos</li>
+                        <li>Internet de las cosas a escala global</li>
+                    </ul>
+                    
+                    <p>Se espera que la tecnología 6G esté disponible comercialmente para 2030.</p>
+                `,
+                related: [5, 7, 8]
+            },
+            '7': {
+                title: 'Robots Humanoides Comienzan a Trabajar en Fábricas',
+                category: 'Tecnología',
+                date: '14 Feb 2026',
+                author: 'Carlos Rodríguez',
+                readTime: '5 min lectura',
+                image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&h=400&fit=crop',
+                content: `
+                    <p>La primera fuerza laboral completamente robótica ha entrado en operación en plantas de automotriz de Tesla y Toyota, marcando un antes y un después en la industria manufacturera.</p>
+                    
+                    <h2>Los Nuevos Trabajadores</h2>
+                    <p>Los robots humanoides de nueva generación pueden realizar tareas complejas que antes requerían intervención humana.</p>
+                    
+                    <h2>Capacidades</h2>
+                    <ul>
+                        <li>Ensamblaje de piezas pequeñas con precisión milimétrica</li>
+                        <li>Inspección visual de calidad</li>
+                        <li>Trabajo colaborativo con humanos</li>
+                        <li>Aprendizaje automático de nuevas tareas</li>
+                    </ul>
+                    
+                    <blockquote class="article-quote">"No estamos reemplazando trabajadores, estamos creando una nueva era de colaboración humano-máquina"</blockquote>
+                `,
+                related: [5, 6, 8]
+            },
+            '8': {
+                title: 'NASA Anuncia Descubrimiento de Vida en Marte',
+                category: 'Ciencia',
+                date: '24 Feb 2026',
+                author: 'Dr. Elena Martínez',
+                readTime: '8 min lectura',
+                image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop',
+                content: `
+                    <p>En una conferencia histórica, la NASA ha confirmado el descubrimiento de biomarcadores que prueban la existencia de vida microscópica pasada en Marte.</p>
+                    
+                    <h2>El Descubrimiento</h2>
+                    <p>El rover Perseverance encontró compuestos orgánicos complejos y estructuras que solo pueden ser producidas por organismos vivos en las muestras del cráter Jezero.</p>
+                    
+                    <h2>Evidencia Clave</h2>
+                    <ul>
+                        <li>Moléculas de hidrocarburos complejos</li>
+                        <li>Isótopos de carbono associados a procesos biológicos</li>
+                        <li>Estructuras microscópicas similares a microfósiles</li>
+                        <li>Patrones geoquímicos incompatibles con procesos abioticós</li>
+                    </ul>
+                    
+                    <blockquote class="article-quote">"Esta es la evidencia que la humanidad ha buscado durante siglos: no estamos solos en el universo"</blockquote>
+                    
+                    <p>Las muestras serán traídas a la Tierra en 2028 para análisis más detallados.</p>
+                `,
+                related: [9, 10, 11]
+            },
+            '9': {
+                title: 'Cura para el Alzheimer: Ensayos Clínicos Exitosos',
+                category: 'Ciencia',
+                date: '17 Feb 2026',
+                author: 'Dra. Sofía Hernández',
+                readTime: '6 min lectura',
+                image: 'https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=800&h=400&fit=crop',
+                content: `
+                    <p>Un nuevo tratamiento ha demostrado revertir los síntomas del Alzheimer en el 80% de los pacientes en ensayos clínicos de fase 3.</p>
+                    
+                    <h2>El Tratamiento</h2>
+                    <p>El medicamento, desarrollado por Pfizer y denominado "NeuroGen", utiliza tecnología de ARN messenger para eliminar las placas amiloides del cerebro.</p>
+                    
+                    <h2>Resultados</h2>
+                    <ul>
+                        <li>80% de los pacientes mostraron mejora cognitiva</li>
+                        <li>Reducción del 75% en placas amiloides</li>
+                        <li>Mejoras en memoria y capacidad funcional</li>
+                        <li>Efectos secundarios mínimos</li>
+                    </ul>
+                    
+                    <p>Se espera la aprobación regulatoria para 2027.</p>
+                `,
+                related: [8, 10, 1]
+            },
+            '10': {
+                title: 'Fusión Nuclear: Energía Limpia Comercial en 2027',
+                category: 'Ciencia',
+                date: '11 Feb 2026',
+                author: 'Dr. Michael Chen',
+                readTime: '5 min lectura',
+                image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800&h=400&fit=crop',
+                content: `
+                    <p>Científicos del Lawrence Livermore National Laboratory han logrado una reacción de fusión nuclear autosostenida por primera vez, abriendo la puerta a energía ilimitada y limpia.</p>
+                    
+                    <h2>El Logro Histórico</h2>
+                    <p>La reacción duró 5 segundos y generó más energía de la que consumió, un hito que los científicos han perseguido durante décadas.</p>
+                    
+                    <h2>Próximos Pasos</h2>
+                    <ul>
+                        <li>Construcción del primer reactor comercial</li>
+                        <li>Optimización de la reacción para operación continua</li>
+                        <li>Desarrollo de materiales resistentes al calor extremo</li>
+                        <li>Licenciamiento para plantas de energía</li>
+                    </ul>
+                    
+                    <blockquote class="article-quote">"Hemos presenciado el nacimiento de una nueva era energética para la humanidad"</blockquote>
+                    
+                    <p>Las primeras plantas de fusión comercial podrían estar operativas para 2030.</p>
+                `,
+                related: [8, 9, 1]
+            },
+            '11': {
+                title: 'COP30: Acuerdo Histórico Contra el Cambio Climático',
+                category: 'Medio Ambiente',
+                date: '15 Dic 2025',
+                author: 'Ana López',
+                readTime: '6 min lectura',
+                image: 'https://images.unsplash.com/photo-1569163139599-0f4517e36f51?w=800&h=400&fit=crop',
+                content: `
+                    <p>En la COP30 celebrada en Belém, Brasil, 190 países han firmado un tratado vinculante para lograr emisiones cero netas para 2045, el acuerdo climático más ambicioso de la historia.</p>
+                    
+                    <h2>Puntos Clave del Tratado</h2>
+                    <ul>
+                        <li>Compromiso vinculante de emisiones cero para 2045</li>
+                        <li>Fondo de 100 mil millones anuales para países en desarrollo</li>
+                        <li>Eliminación gradual de subsidios a combustibles fósiles</li>
+                        <li>Protección del 30% de las áreas terrestres y marinas</li>
+                    </ul>
+                    
+                    <blockquote class="article-quote">"Este es el acuerdo que nuestro planeta necesita para sobrevivir"</blockquote>
+                    
+                    <p>Los líderes mundiales han calificado este acuerdo como un punto de inflexión en la lucha contra el cambio climático.</p>
+                `,
+                related: [2, 10, 8]
+            },
+            '12': {
+                title: 'Quantum Computing: IBM Lanza Primer Computador Cuántico Comercial',
+                category: 'Tecnología',
+                date: '1 Dic 2025',
+                author: 'Miguel Fernández',
+                readTime: '5 min lectura',
+                image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=400&fit=crop',
+                content: `
+                    <p>IBM ha presentado el primer computador cuántico disponible comercialmente, permitiendo a empresas de todo el mundo acceder a esta tecnología revolucionaria a través de la nube.</p>
+                    
+                    <h2>Capacidades del Sistema</h2>
+                    <ul>
+                        <li>1,000 qubits de procesamiento</li>
+                        <li>Corrección de errores en tiempo real</li>
+                        <li>Acceso via IBM Quantum Cloud</li>
+                        <li>Aplicaciones en criptografía y simulación molecular</li>
+                    </ul>
+                    
+                    <blockquote class="article-quote">"La computación cuántica estálista para transformar la industria"</blockquote>
+                    
+                    <p>Empresas de sectores como finanzas, farmacéuticas y logística ya han firmado contratos para utilizar el servicio.</p>
+                `,
+                related: [5, 6, 7]
+            }
+        };
+
+        // Get article ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const articleId = urlParams.get('id') || '1';
+
+        // Load article content
+        function loadArticle() {
+            const article = articles[articleId];
+            
+            if (!article) {
+                document.getElementById('articleContent').innerHTML = '<p>Artículo no encontrado</p>';
+                return;
+            }
+
+            // Update page title
+            document.title = article.title + ' - Global News';
+
+            // Load article content
+            document.getElementById('articleContent').innerHTML = `
+                <span class="article-category">${article.category}</span>
+                <h1 class="article-title">${article.title}</h1>
+                <div class="article-meta">
+                    <span><i class="far fa-clock"></i> ${article.date}</span>
+                    <span><i class="far fa-user"></i> Por ${article.author}</span>
+                    <span><i class="far fa-bookmark"></i> ${article.readTime}</span>
+                </div>
+                <img src="${article.image}" alt="${article.title}" class="article-image">
+                <div class="article-body">
+                    ${article.content}
+                </div>
+            `;
+
+            // Load related articles
+            const relatedContainer = document.getElementById('relatedArticles');
+            relatedContainer.innerHTML = article.related.map(id => {
+                const related = articles[id];
+                if (!related) return '';
+                return `
+                    <a href="article.html?id=${id}" class="related-card">
+                        <img src="${related.image}" alt="${related.title}">
+                        <div class="related-card-content">
+                            <h4>${related.title}</h4>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+        // Load article on page load
+        loadArticle();
+    </script>
+</body>
+</html>
